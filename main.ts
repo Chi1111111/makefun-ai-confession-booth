@@ -19,7 +19,7 @@ if (ENTRY.length < 1 || ENTRY.length > 200 || terminators !== 1) {
   );
 }
 
-const outDir = join(dirname(fileURLToPath(import.meta.url)), "output");
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? join(dirname(fileURLToPath(import.meta.url)), "output");
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), ENTRY, "utf8");
 
