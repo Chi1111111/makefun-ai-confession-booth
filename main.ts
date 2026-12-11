@@ -4,7 +4,7 @@
 // The sentence is exactly one sentence, 111 characters, 1-200 per the rules.
 // No dependencies. Run with Node.js 22.6+ (type stripping handles .ts):
 //   node main.ts
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -22,4 +22,12 @@ if (ENTRY.length < 1 || ENTRY.length > 200 || terminators !== 1) {
 const outDir = join(dirname(fileURLToPath(import.meta.url)), "output");
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), ENTRY, "utf8");
+
+// Read-back check: the file on disk must match the sentence exactly.
+const written = readFileSync(join(outDir, "entry.txt"), "utf8");
+if (written !== ENTRY) {
+  throw new Error(
+    "Read-back check failed: output/entry.txt does not match the entry sentence",
+  );
+}
 console.log(`Wrote ${ENTRY.length} chars to output/entry.txt`);
